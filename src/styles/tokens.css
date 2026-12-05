@@ -1,0 +1,29 @@
+/* Oro design tokens, mirrored from the app's design system. */
+:root,
+[data-theme="light"] {
+  --primary: #151515; --on-primary: #ffffff; --primary-container: #e4e4e4; --on-primary-container: #111111;
+  --secondary: #555555; --secondary-container: #efefef; --on-secondary-container: #1c1c1c;
+  --error: #d93f3f;
+  --background: #f8f8f8; --on-background: #111111; --surface: #f8f8f8; --on-surface: #111111;
+  --surface-variant: #efefef; --on-surface-variant: #626262; --outline: #838383; --outline-variant: #d7d7d7;
+  --inverse-surface: #1c1c1c; --inverse-on-surface: #efefef;
+  --sc-lowest: #ffffff; --sc-low: #f2f2f2; --sc: #ececec; --sc-high: #e4e4e4; --sc-highest: #dadada;
+  --user-bubble: #151515; --user-text: #ffffff; --scrim: rgba(17, 17, 17, 0.32);
+  --orobi-skin: #1a1f4a; --orobi-eye: #fddfc6;
+}
+[data-theme="dark"] {
+  --primary: #f4f4f4; --on-primary: #0d0d0d; --primary-container: #303030; --on-primary-container: #ebebeb;
+  --secondary: #a2a2a2; --secondary-container: #282828; --on-secondary-container: #e5e5e5;
+  --error: #ff6b6b;
+  --background: #000000; --on-background: #e6e6e6; --surface: #000000; --on-surface: #e6e6e6;
+  --surface-variant: #282828; --on-surface-variant: #a2a2a2; --outline: #737373; --outline-variant: #303030;
+  --inverse-surface: #ebebeb; --inverse-on-surface: #1c1c1c;
+  --sc-lowest: #000000; --sc-low: #151515; --sc: #1c1c1c; --sc-high: #282828; --sc-highest: #323232;
+  --user-bubble: #ebebeb; --user-text: #0d0d0d; --scrim: rgba(0, 0, 0, 0.55);
+  --orobi-skin: #fddfc6; --orobi-eye: #1a1f4a;
+}
+:root {
+  --peach: #fddfc6; --magenta: #f800f8; --ink: #1a1f4a; --success: #3ddc97;
+  --font: "Poppins", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+  --emph: cubic-bezier(0.05, 0.7, 0.1, 1); --std: cubic-bezier(0.2, 0, 0, 1);
+}

@@ -1,0 +1,93 @@
+/* Six sites "Orobi built". Everything sizes off the container (cqw), so a site fits a phone, a card or a desktop frame. */
+.site { container-type: inline-size; width: 100%; height: 100%; overflow: hidden; position: relative; font-family: var(--font); text-align: left; }
+.site, .site * { box-sizing: border-box; }
+.site h3, .site p { margin: 0; }
+.site .serif { font-family: Georgia, "Times New Roman", serif; }
+
+/* 1. Bakery */
+.bk { background: #f2ede3; color: #1c2a1e; padding-bottom: 6cqw; min-height: 100%; }
+.bk-nav { display: flex; align-items: center; justify-content: space-between; padding: 4cqw 5cqw; font-weight: 700; font-size: clamp(13px, 4.6cqw, 22px); letter-spacing: -0.02em; }
+.bk-btn { background: #1f4d2e; color: #f2ede3; border-radius: 99px; padding: 0.55em 1.3em; font-weight: 600; font-size: clamp(11px, 3.4cqw, 15px); letter-spacing: 0; }
+.bk-top { padding: 2cqw 5cqw 0; }
+.bk-top h3 { font-size: clamp(40px, 15.5cqw, 128px); line-height: 0.88; letter-spacing: -0.058em; font-weight: 600; max-width: 8ch; }
+.bk-loaf { margin-top: 5cqw; height: 34cqw; max-height: 300px; border-radius: 50% 50% 38% 38% / 64% 64% 36% 36%; background: #c47f3d; position: relative; overflow: hidden; }
+.bk-loaf i { position: absolute; top: 18%; width: 9%; height: 46%; border-radius: 99px; background: #ecbd82; transform: rotate(28deg); }
+.bk-loaf i:nth-child(1) { left: 30%; } .bk-loaf i:nth-child(2) { left: 46%; } .bk-loaf i:nth-child(3) { left: 62%; }
+.bk-bot { padding: 6cqw 5cqw 0; }
+.bk-row { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(28, 42, 30, 0.2); padding: 2.6cqw 0; font-size: clamp(13px, 4.2cqw, 19px); font-weight: 500; }
+.bk-row b { font-weight: 600; }
+.bk-map { margin-top: 5cqw; height: 30cqw; max-height: 220px; border-radius: 5cqw; background-color: #e2dccd; position: relative; overflow: hidden;
+  background-image: linear-gradient(90deg, #f2ede3 0 2.5%, transparent 2.5% 100%), linear-gradient(0deg, #f2ede3 0 5%, transparent 5% 100%); background-size: 24% 100%, 100% 38%; }
+.bk-map u { position: absolute; left: 56%; top: 34%; width: 7cqw; height: 7cqw; min-width: 16px; min-height: 16px; border-radius: 50%; background: #1f4d2e; border: 1.6cqw solid #f2ede3; }
+.bk-map span { position: absolute; left: 3cqw; bottom: 3cqw; background: #f2ede3; border-radius: 99px; padding: 0.4em 1em; font-size: clamp(10px, 3cqw, 13px); font-weight: 600; }
+@container (min-width: 720px) {
+  .bk-top, .bk-bot { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqw; align-items: center; padding-top: 4cqw; }
+  .bk-loaf { margin: 0; height: 30cqw; } .bk-map { margin: 0; height: 26cqw; max-height: none; }
+}
+
+/* 2. Street photographer */
+.pg { background: #f7f8fa; color: #0e1117; min-height: 100%; }
+.ph-nav { display: flex; justify-content: space-between; align-items: center; padding: 4cqw; font: 700 clamp(10px, 3cqw, 14px) var(--font); letter-spacing: 0.22em; }
+.ph-nav span { background: #0e1117; color: #f7f8fa; border-radius: 99px; padding: 0.6em 1.6em; letter-spacing: 0; font-weight: 600; }
+.ph-hero { margin: 0 3cqw; height: 58cqw; border-radius: 5cqw; background-size: cover; background-position: center; position: relative; overflow: hidden; color: #fff; }
+.ph-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.72)); }
+.ph-hero div { position: absolute; left: 4cqw; bottom: 3.5cqw; z-index: 1; }
+.ph-hero b { display: block; font: 600 clamp(30px, 10.6cqw, 80px) / 1 var(--font); letter-spacing: -0.045em; }
+.ph-hero small { font-size: clamp(10px, 3cqw, 14px); opacity: 0.85; }
+.ph-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5cqw; padding: 3cqw; }
+.ph-grid i { display: block; aspect-ratio: 4 / 5; border-radius: 3cqw; background-size: cover; background-position: center; }
+@container (min-width: 720px) { .ph-grid { grid-template-columns: repeat(4, 1fr); } .ph-hero { height: 32cqw; } }
+
+/* 3. Coffee roastery */
+.cf { background: #121212; color: #f2f2f2; min-height: 100%; padding-bottom: 6cqw; }
+.cf-nav { display: flex; justify-content: space-between; align-items: center; padding: 4cqw 5cqw; font: 700 clamp(13px, 4.4cqw, 20px) var(--font); letter-spacing: 0.3em; }
+.cf-nav span { letter-spacing: 0; font-weight: 600; border: 1.5px solid #f2f2f2; border-radius: 99px; padding: 0.45em 1.2em; font-size: clamp(11px, 3.3cqw, 14px); }
+.cf-sun { margin: 3cqw 5cqw 0; position: relative; height: 56cqw; max-height: 380px; }
+.cf-sun u { position: absolute; left: 50%; top: 0; width: 56cqw; max-width: 380px; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: #e5432d; }
+.cf-sun h3 { position: absolute; left: 0; bottom: 0; font-size: clamp(44px, 20cqw, 150px); line-height: 0.82; letter-spacing: -0.07em; font-weight: 700; color: #fff; }
+.cf-bags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; padding: 6cqw 5cqw 0; }
+.cf-bag { aspect-ratio: 3 / 4.3; border-radius: 2.5cqw 2.5cqw 4cqw 4cqw; padding: 3cqw; display: flex; flex-direction: column; justify-content: space-between; font-weight: 700; font-size: clamp(9px, 3cqw, 14px); line-height: 1.1; color: #121212; }
+.cf-bag small { font-weight: 500; opacity: 0.75; font-size: 0.8em; }
+.cf-sub { margin: 6cqw 5cqw 0; background: #f2f2f2; color: #121212; border-radius: 99px; text-align: center; padding: 3.6cqw; font-weight: 700; font-size: clamp(13px, 4cqw, 19px); }
+@container (min-width: 720px) { .cf-sun { height: 30cqw; } .cf-sun u { width: 30cqw; } .cf-bags { padding-top: 4cqw; } }
+
+/* 4. Fitness coach */
+.fc { background: #d9ff3d; color: #0b0b0b; padding-bottom: 5cqw; min-height: 100%; }
+.fc-nav { display: flex; justify-content: space-between; align-items: center; padding: 4cqw 5cqw; font-weight: 800; font-size: clamp(14px, 5cqw, 22px); letter-spacing: -0.03em; }
+.fc-nav span { background: #0b0b0b; color: #d9ff3d; border-radius: 99px; padding: 0.5em 1.2em; font-size: 0.7em; letter-spacing: 0; }
+.fc h3 { padding: 3cqw 4cqw 0; font-size: clamp(54px, 24cqw, 190px); line-height: 0.8; letter-spacing: -0.07em; font-weight: 800; text-transform: uppercase; }
+.fc-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 6cqw 5cqw 0; border-top: 2px solid #0b0b0b; }
+.fc-stats div { padding-top: 3cqw; font-size: clamp(11px, 3.2cqw, 15px); font-weight: 600; }
+.fc-stats b { display: block; font-size: clamp(26px, 10cqw, 64px); letter-spacing: -0.05em; line-height: 1; font-weight: 800; }
+.fc-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.8cqw; margin: 6cqw 5cqw 0; }
+.fc-week i { aspect-ratio: 1; border-radius: 2cqw; border: 2px solid #0b0b0b; }
+.fc-week i.on { background: #0b0b0b; }
+.fc-go { margin: 6cqw 5cqw 0; background: #0b0b0b; color: #d9ff3d; border-radius: 99px; text-align: center; padding: 3.6cqw; font-weight: 800; font-size: clamp(13px, 4cqw, 19px); }
+
+/* 5. Wedding */
+.wd { background: #f6f3ee; color: #2a2a26; text-align: center; padding-bottom: 6cqw; min-height: 100%; }
+.wd-nav { padding: 5cqw; font-size: clamp(9px, 2.8cqw, 13px); letter-spacing: 0.34em; text-transform: uppercase; display: flex; justify-content: space-between; }
+.wd-arch { margin: 2cqw auto 0; width: 62cqw; max-width: 460px; height: 70cqw; max-height: 520px; border: 1.5px solid #6b7b5a; border-radius: 99cqw 99cqw 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2cqw; }
+.wd-arch h3 { font-size: clamp(32px, 12cqw, 92px); line-height: 1; font-weight: 400; letter-spacing: -0.02em; }
+.wd-arch small { font-size: clamp(9px, 2.9cqw, 14px); letter-spacing: 0.3em; text-transform: uppercase; color: #6b7b5a; }
+.wd-list { margin: 6cqw auto 0; width: 76cqw; max-width: 520px; }
+.wd-list div { display: flex; justify-content: space-between; padding: 2.4cqw 0; border-bottom: 1px solid rgba(42, 42, 38, 0.18); font-size: clamp(11px, 3.6cqw, 17px); }
+.wd-rsvp { display: inline-block; margin-top: 6cqw; padding: 1em 3em; border-radius: 99px; background: #6b7b5a; color: #f6f3ee; font-weight: 500; font-size: clamp(11px, 3.4cqw, 16px); letter-spacing: 0.04em; }
+
+/* 6. Ceramics shop */
+.cr { background: #ebe8e3; color: #26231f; padding-bottom: 5cqw; min-height: 100%; }
+.cr-nav { display: flex; justify-content: space-between; align-items: center; padding: 4cqw 5cqw; font-weight: 700; font-size: clamp(14px, 4.8cqw, 22px); letter-spacing: -0.03em; }
+.cr-nav span { background: #26231f; color: #ebe8e3; border-radius: 99px; padding: 0.5em 1.2em; font-size: 0.66em; font-weight: 600; letter-spacing: 0; }
+.cr h3 { padding: 2cqw 5cqw 0; font-size: clamp(36px, 13cqw, 100px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 600; }
+.cr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3cqw; padding: 6cqw 5cqw 0; }
+.cr-p { background: #dedad3; border-radius: 4cqw; aspect-ratio: 1; position: relative; overflow: hidden; }
+.cr-cap { font-size: clamp(10px, 3.2cqw, 15px); font-weight: 500; display: flex; justify-content: space-between; padding: 1.6cqw 1cqw 0; }
+.cr-p i, .cr-p u { position: absolute; display: block; text-decoration: none; }
+.cr-vase i { left: 28%; right: 28%; top: 36%; bottom: 14%; border-radius: 40% 40% 30% 30%; background: #c4573a; }
+.cr-vase u { left: 40%; right: 40%; top: 18%; height: 24%; background: #c4573a; border-radius: 6px 6px 0 0; }
+.cr-bowl i { left: 16%; right: 16%; top: 38%; height: 38%; border-radius: 0 0 99px 99px; background: #26231f; }
+.cr-cup i { left: 30%; right: 34%; top: 30%; bottom: 20%; border-radius: 4px 4px 30% 30%; background: #9aa88a; }
+.cr-cup u { right: 20%; top: 40%; width: 16%; height: 24%; border: 2.4cqw solid #9aa88a; border-left: 0; border-radius: 0 99px 99px 0; }
+.cr-plate i { left: 12%; right: 12%; top: 12%; bottom: 12%; border-radius: 50%; background: #f5f3ef; }
+.cr-plate u { left: 28%; right: 28%; top: 28%; bottom: 28%; border-radius: 50%; border: 1.6cqw solid #dedad3; }
+@container (min-width: 720px) { .cr-grid { grid-template-columns: repeat(4, 1fr); } }
