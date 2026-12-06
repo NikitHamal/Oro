@@ -1,0 +1,60 @@
+/* /v2: one pinned stage, one phone, scroll is the clock. Monochrome; magenta only where Orobi puts it. */
+.f-film { position: relative; }
+.f-anchor { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
+.f-stick {
+  --pw: min(300px, 70vw, calc((100svh - 250px) * 0.462));
+  --dx: 0; --hy: 30%;
+  position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--background); perspective: 1600px;
+}
+
+/* The Oro loop: a quiet outline, drawn once, then filled in magenta as the film plays. */
+.f-loop { position: absolute; left: 50%; top: 50%; width: min(2100px, 210vw); transform: translate(-50%, -50%); pointer-events: none; overflow: visible; }
+.f-loop path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.f-loop .base { stroke: var(--outline-variant); stroke-width: 1.5px; stroke-dasharray: 100; stroke-dashoffset: 100; animation: o-draw 3.4s 0.2s var(--std) forwards; }
+.f-loop .prog { stroke: var(--magenta); stroke-width: 2px; }
+
+/* Headline */
+.f-copy { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); top: 84px; display: flex; flex-direction: column; gap: 28px; pointer-events: none; opacity: var(--cp, 1); }
+.f-copy a, .f-copy .play { pointer-events: auto; }
+.f-h { font-size: clamp(38px, 11.5vw, 64px); }
+.f-h[data-hero="true"] { font-size: clamp(42px, 13vw, 72px); }
+.f-h .ln { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.f-h .ln > span { display: block; transform: translateY(105%); animation: o-rise 1.1s var(--emph) forwards; }
+.f-ctas { opacity: 0; transform: translateY(12px); transition: opacity 0.5s var(--std), transform 0.5s var(--std); margin: 0; animation: none; }
+.f-ctas[data-on="true"] { opacity: 1; transform: none; }
+.f-ctas[data-on="false"] { visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
+.f-ctas .o-ghost { display: none; }
+
+/* The phone */
+.f-phone {
+  position: absolute; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); width: var(--pw); z-index: 2;
+  transform: translate3d(calc(-50% + var(--px) * var(--dx) * 1vw), 0, 0)
+    translateY(calc(var(--hero) * var(--hy)))
+    rotateY(calc(var(--ry) + var(--mx, 0) * -5deg)) rotateX(calc(var(--my, 0) * 3deg)) scale(var(--sc));
+  will-change: transform;
+}
+.f-phone .phone-outer { width: 100%; }
+
+/* Scroll cue: a line with a magenta dot running down it, only on the first screen */
+.f-cue { position: absolute; z-index: 3; left: var(--pad); bottom: 28px; width: 1px; height: 48px; background: var(--outline-variant); opacity: var(--hero); overflow: hidden; display: none; }
+.f-cue::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 14px; background: var(--magenta); animation: f-cue 1.8s var(--std) infinite; }
+@keyframes f-cue { from { transform: translateY(-14px); } to { transform: translateY(48px); } }
+
+@media (min-width: 900px) {
+  .f-stick { --pw: min(372px, 31vw, calc((100svh - 150px) * 0.462)); --dx: 1; --hy: 0%; }
+  .f-phone { bottom: auto; top: 50%; transform: translate3d(calc(-50% + var(--px) * var(--dx) * 1vw), -50%, 0) rotateY(calc(var(--ry) + var(--mx, 0) * -5deg)) rotateX(calc(var(--my, 0) * 3deg)) scale(var(--sc)); }
+  .f-copy { top: 50%; transform: translateY(-50%); right: auto; width: 48vw; gap: 36px; }
+  .f-copy[data-side="l"] { left: var(--pad); }
+  .f-copy[data-side="r"] { left: 52vw; }
+  .f-h { font-size: clamp(44px, 5.6vw, 96px); }
+  .f-h[data-hero="true"] { font-size: clamp(54px, 6.2vw, 112px); }
+  .f-h[data-hero="true"] .ln { white-space: nowrap; }
+  .f-ctas .o-ghost { display: inline-flex; }
+  .f-cue { display: block; }
+}
+@media (min-width: 900px) and (max-height: 640px) { .f-stick { --pw: min(300px, 31vw, calc((100svh - 90px) * 0.462)); } }
+@media (prefers-reduced-motion: reduce) {
+  .f-h .ln > span { animation: none; transform: none; }
+  .f-loop .base { animation: none; stroke-dashoffset: 0; }
+  .f-cue::after { animation: none; }
+}
